@@ -1,0 +1,10 @@
+.map{position:absolute;inset:0;background:linear-gradient(90deg,#02122260,#06152ad9 25% 75%,#02122280)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.map p{position:absolute;top:85px;left:170px;max-width:940px;font-size:19px;text-shadow:0 2px 4px black}
+.legend{position:absolute;top:149px;left:100px;right:100px;display:flex;justify-content:space-evenly;background:#08172aee;padding:11px;font-size:20px;border:1px solid #876343;border-radius:12px}
+.room{position:absolute;width:172px;height:43px;padding:3px;transform:translate(-50%,-50%);font-size:19px;background:#0a1c34;box-shadow:0 4px 8px #030c19}
+.room:disabled{opacity:1}
+.room.ready{background:#ffdc90;color:#0a172a;border-color:#fff1bc;box-shadow:0 0 22px #ffb547aa}
+.room.ready:hover{transform:translate(-50%,-50%) scale(1.08)}
+.level{position:absolute;left:90px;color:#fff;text-shadow:0 2px 4px black}
+.BATTLE{color:#80dbff}.ELITE{color:#e3a6ff}.TREASURE{color:#ffdb76}.REST{color:#79f3bf}.EVENT{color:#ffc393}.BOSS{color:#ff806b}

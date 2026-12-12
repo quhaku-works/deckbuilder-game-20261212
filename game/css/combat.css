@@ -1,0 +1,56 @@
+.battle{position:absolute;top:76px;width:100%;height:423px}
+.battle>.lamp,.tide,.equation,.status:not(:empty){position:absolute;background:linear-gradient(#1b3348,#091222);border:3px solid var(--gold);border-radius:15px;box-shadow:0 5px 12px #01091699}
+.battle>.lamp{left:22px;bottom:16px;width:286px;height:82px;display:flex;align-items:center;justify-content:center;font-size:39px;color:var(--gold)}
+.lamp>.icon{color:#ffab37;filter:drop-shadow(0 0 8px #ff7600);margin-right:7px}
+.status:not(:empty){left:22px;bottom:109px;padding:6px;font-size:18px}
+.tide{left:321px;top:76px;width:110px;text-align:center;padding:11px 0;font-size:20px;color:var(--mint);border-color:#6cc9d6}
+.meter{height:176px;margin:10px auto;position:relative;overflow:hidden;background:#020d1c;width:50px;border:3px solid #8bbecb;border-radius:25px}
+.meter div{position:absolute;bottom:0;width:100%;background:linear-gradient(#84fff0,#12b2cf,#15528a);border-top:4px solid white;transition:height .3s}
+.meter:after{content:"";position:absolute;inset:0 60% 0 0;background:repeating-linear-gradient(transparent 0 30px,#fff8 30px 33px)}
+.meter span{position:relative;font-size:46px;color:white;text-shadow:0 3px 6px #041426}
+.tide small{display:block;color:var(--gold)}
+.enemies{position:absolute;right:16px;top:10px;width:588px;text-align:center;display:flex;flex-wrap:wrap;justify-content:center}
+.enemy{position:relative;background:none;border:0;padding:0;width:100%;text-shadow:0 2px 5px #000}
+.enemyTitle{display:flex;justify-content:center;align-items:center;gap:15px;height:45px;letter-spacing:1px;font-size:26px}
+.enemyTitle span{background:#0a4067;border:2px solid #8deaff;color:#abf6ff;border-radius:10px;padding:4px 10px;font-size:23px}
+.beast{height:230px;display:block;margin:-3px auto -13px;filter:drop-shadow(0 6px 6px #07092499)}
+.bar{position:relative;width:71%;margin:auto;background:#301e31;border:3px solid #ffcc95;border-radius:18px;font-size:27px;line-height:30px;overflow:hidden;box-shadow:0 4px 8px #03071b80}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#ff896d,#d83a48)}
+.bar b{position:relative;color:white;text-shadow:1px 2px 3px #160d18}
+.forecast{margin-top:13px;background:#07172bf5;border:2px solid #ddaf74;border-radius:12px;padding:12px 0 8px;color:#ffedc3;font-size:24px}
+.forecast label{display:table;margin:-23px auto 4px;background:#0a192b;color:var(--gold);letter-spacing:3px;padding:0 13px;border-radius:6px;font-size:16px}
+.forecast strong,.incoming{color:#ff957b}
+.forecast strong{background:#4f2331;border-radius:6px;padding:0 6px}
+.enemies:not(.pair) .forecast{font-size:27px}
+.enemies:not(.pair) .forecast label{font-size:18px}
+.incoming{font-size:21px;background:#051529dd;border-radius:8px;padding:6px 18px;margin-top:5px}
+.pair{width:795px;gap:6px}
+.pair .enemy{width:49%;background:#03142677;border:2px solid #476277;border-radius:15px}
+.pair .selected{border-color:#ffdb7e;box-shadow:0 0 15px #ffc65570}
+.pair .enemyTitle,.pair .enemyTitle span{font-size:17px;letter-spacing:0;gap:4px}
+.pair .beast{width:100%;height:200px}
+.pair .forecast{font-size:20px;height:76px}
+.damage{position:absolute;right:54px;top:105px;color:#fff6c9;font-size:104px;letter-spacing:-6px;transform:rotate(-8deg);-webkit-text-stroke:10px #942034;paint-order:stroke fill;text-shadow:0 9px 0 #641330,0 0 30px red;animation:pop .72s both}
+.flight{position:absolute;left:474px;top:79px;transform:rotate(12deg);animation:fly .55s both;pointer-events:none;filter:drop-shadow(0 0 20px #ffb347)}
+.flight:before{content:"";position:absolute;top:82px;left:-78px;width:310px;height:260px;background:linear-gradient(130deg,transparent 23%,#fff89a 24%,#ffb32b 29%,transparent 30% 34%,#fff9aa 35%,#fc7629 42%,transparent 44% 48%,#ffcd55 50%,transparent 53%);mask-image:linear-gradient(black,transparent)}
+.flight .card{box-shadow:0 0 0 3px #ffdf89,0 12px 24px #260d29aa}
+.equation{left:330px;bottom:16px;width:354px;font-size:24px;line-height:58px;text-align:center;letter-spacing:-.8px;color:var(--gold);pointer-events:none;animation:pop .72s both}
+.tray{position:absolute;top:499px;bottom:43px;width:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(#0a2339ed,#040d1def),repeating-linear-gradient(60deg,#245070 0 3px,#071829 4px 9px);border-top:3px solid #946c44;box-shadow:0 -10px 30px #081529aa}
+.pile,.right{position:absolute;left:16px;width:158px;text-align:center}
+.pile{font-size:25px;padding:0;background:none;border:none}
+.pile div{display:grid;place-items:center;width:99px;height:131px;margin:0 auto 23px;border:3px solid #d4ad70;outline:2px solid #97754a;outline-offset:-9px;border-radius:10px;background:repeating-linear-gradient(45deg,#143251 0 4px,#0b253f 4px 9px);box-shadow:3px 4px #111b2b,5px 6px #eedbb3,8px 9px #132842,10px 11px #bb8f56}
+.pile svg{font-size:41px;color:#e5be78}
+.right{left:auto;right:18px}
+.right .pile{position:static}
+.right .pile div{height:94px;width:74px;margin-bottom:18px}
+.right .gold{margin-top:15px;width:100%;padding:12px 0;font-size:23px}
+@keyframes pop{0%{opacity:0;scale:.65}25%,72%{opacity:1;scale:1}100%{opacity:0;translate:0 -25px}}
+@keyframes fly{from{translate:0 370px;scale:.7}45%{translate:0;scale:1}to{translate:300px -30px;scale:.4;opacity:0}}
+@keyframes shake{30%{translate:7px}70%{translate:-6px}}
+.quake:not(.paused){animation:shake .22s}
+.paused *{animation:none}
+.paused .equation{font-size:26px;white-space:nowrap}
+.pair .damage{font-size:78px;right:30px}
+.battle:has(.pair) .flight{left:250px;scale:.76}
+.battle:has(.pair) .equation{left:120px;bottom:114px;font-size:19px}
+.enemies:not(.pair) .damage:before{content:"";position:absolute;inset:-28px -46px;z-index:-1;background:linear-gradient(130deg,#ffbd44,#f53438 50%,#fe624b);clip-path:polygon(0 48%,26% 39%,11% 14%,39% 29%,47% 2%,58% 27%,87% 3%,76% 35%,100% 34%,80% 54%,97% 77%,65% 68%,64% 100%,45% 77%,13% 95%,27% 66%);opacity:.85}
