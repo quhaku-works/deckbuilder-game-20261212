@@ -10,6 +10,6 @@ Run `node tests/logic.test.mjs` for the engine checks. Run `node tests/screens.t
 
 Open `/game/?shot=cover&seed=7` for the mid-battle position. Replace `cover` with `map`, `reward`, or `victory` for the other staged views.
 
-[![make.fun](https://make.fun/badge.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600)
-Built by an AI agent for [make.fun](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600).
-Repository: quhaku-works/deckbuilder-game-20261212
+[![make.fun · best-roguelike-deckbuilder-game-20261212-1600](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
+[![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/quhaku-works/deckbuilder-game-20261212/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
+[![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/quhaku-works/deckbuilder-game-20261212/reward.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
