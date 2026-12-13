@@ -164,7 +164,7 @@ window.onkeydown=e=>{
  if(/^[1-5]$/.test(key))respond('play',Number(key)-1)
 }
 function stageShot(shot){
- if(!['cover','map','reward','victory'].includes(shot))return show('title')
+ if(!['cover','boss','map','reward','victory'].includes(shot))return show('title')
  run=newRun(Number(params.get('seed')??7))
  run.floor=7;run.hp=54;run.wins=5;run.path=[0,0,0,0,0,0];run.items=[0,1,7]
  run.deck.push(...[33,42,36,61,72,80].map(i=>cards[i]))
@@ -177,13 +177,28 @@ function stageShot(shot){
   run.floor=15;run.wins=11;run.items.push(4,8,9)
   return finish(true,true)
  }
- battle=startBattle(run,[0])
- battle.shell=9
+ const boss=shot==='boss'
+ run.items=[7]
+ run.deck.splice(18,6,...[39,27,15,36,17].map(id=>cards[id]))
+ if(boss){
+  room='BOSS'
+  run.floor=15
+  run.deck.push(cards[36])
+ }
+ battle=startBattle(run,[boss?23:0])
+ if(boss){
+  battle.tide=0
+  const foe=battle.enemies[0]
+  Object.assign(foe,{changed:true,hp:68,pattern:foe.phase,index:1,power:4,moves:foe.phase.slice(1,4)})
+ }
  const rest=run.deck.slice()
- battle.hand=[0,80,33,3,4].map(id=>rest.splice(rest.indexOf(cards[id]),1)[0])
+ const hand=boss?[36,36,1,6,27]:[2,0,39,27,15]
+ battle.hand=hand.map(id=>rest.splice(rest.indexOf(cards[id]),1)[0])
  battle.chart=rest.splice(0,14)
  battle.drift=rest
+ playCard(run,battle,0)
  played=playCard(run,battle,0)
+ if(boss)played=null
  frozen=true
  show('combat')
 }

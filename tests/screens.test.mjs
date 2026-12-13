@@ -7,17 +7,35 @@ async function launch(shot,seed=7){
  globalThis.location={search:'?shot='+shot+'&seed='+seed}
  await import('../game/js/main.js?'+shot+seed)
 }
-const visible=()=>screen.innerHTML.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()
+const visible=(html=screen.innerHTML)=>html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()
+function checkAttack(damage){
+ const intents=[...screen.innerHTML.matchAll(/<div class="intent [^"]*">(.*?)<\/div>/gs)]
+ assert.deepEqual(intents.map(match=>visible(match[1])),[String(damage)])
+ assert.doesNotMatch(visible(),/FORECAST|SHORT BY|DAILY SEED/)
+}
 function click(action){
  assert.ok((screen.innerHTML+overlay.innerHTML).includes('data-do="'+action+'"'),action)
  stage.onclick({target:{closest:()=>({dataset:{do:action}})}})
 }
 await launch('cover')
 console.log(visible())
-for(const expected of ['BREAKER 12 x WET 1.5 = 18','LAMP 2/3','22/40','WET x1.5','-18','SHELL 9 SHORT BY 3','CHART 14','DRIFT 6','NOW HIT 12 → SHELL +8 → SWELL +3','HP 54/70','TIDE ↑ STEADY'])assert.ok(visible().includes(expected),expected)
-assert.equal(screen.innerHTML.match(/data-do="play:/g).length,4)
+checkAttack(12)
+for(const expected of ['FLOOR 7/15','LAMP 2/3','HP 54/70','x1.5','22/40','-18','1 12 BREAKER','WET 12x1.5 = 18','1 3 FOGBANK','1 12 WHELK','2 25 CAPSIZE','CHART 14','DRIFT 6'])assert.ok(visible().includes(expected),expected)
+assert.equal(screen.innerHTML.match(/data-do="play:/g).length,3)
+assert.doesNotMatch(visible(),/SHELL 0/)
 click('end')
-assert.ok(visible().includes('HP 51/70'))
+assert.ok(visible().includes('HP 42/70'))
+await launch('cover',8)
+window.onkeydown({key:'2'})
+assert.ok(visible().includes('HP 54/70 SHELL 12'))
+click('end')
+assert.ok(visible().includes('HP 54/70'))
+assert.doesNotMatch(screen.innerHTML,/class="wall"/)
+await launch('boss')
+checkAttack(23)
+for(const expected of ['BOSS FLOOR 15/15','LOW TIDE','HP 54/70 SHELL 26','68/144','CARAPACE','SKIFF','WHELK'])assert.ok(visible().includes(expected),expected)
+click('end')
+assert.ok(visible().includes('HP 54/70'))
 await launch('map')
 for(const type of ['BOSS','BATTLE','ELITE','TREASURE','REST','EVENT','FLOOR 7/15'])assert.ok(visible().includes(type))
 await launch('reward')
@@ -27,7 +45,7 @@ assert.ok(visible().includes('DECK 19'))
 await launch('victory')
 assert.ok(visible().includes('NEW BEST'))
 assert.equal(screen.innerHTML.match(/class="card mini/g).length,24)
-console.log('PASS four staged screen states')
+console.log('PASS five staged screen states and live HP and SHELL updates')
 let won=false
 for(let seed=1;seed<=12&&!won;seed++){
  await launch('',seed)
